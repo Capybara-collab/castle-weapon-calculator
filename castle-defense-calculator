@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1425">
+  <meta
+    name="description"
+    content="水豚防禦減傷計算器：輸入防禦力與各項獨立減傷，即時計算最終承受傷害、減少傷害與總減傷率。"
+  >
+
+  <title>水豚防禦減傷計算器</title>
+
+  <link rel="icon" href="./images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#calculator">跳至計算器</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="水豚防禦減傷計算器首頁">
+        <img
+          class="brand-logo"
+          src="./images/logo.svg"
+          alt=""
+          width="56"
+          height="56"
+        >
+        <div class="brand-text">
+          <p class="brand-eyebrow">CAPYBARA DEFENSE CALCULATOR</p>
+          <h1>水豚防禦減傷計算器</h1>
+        </div>
+      </a>
+
+      <a class="home-link" href="../">← 工具首頁</a>
+    </header>
+
+    <main id="calculator">
+      <section class="intro" aria-labelledby="intro-title">
+        <p class="eyebrow">DEFENSE LAB</p>
+        <h2 id="intro-title">讓每一點防禦，都有清楚的數值。</h2>
+        <p>
+          調整防禦、減傷與裝備配置，即時比較承受傷害。
+          所有計算都在你的瀏覽器內完成。
+        </p>
+      </section>
+
+      <aside class="notice" aria-labelledby="rules-title">
+        <span class="notice-icon" aria-hidden="true">✓</span>
+        <div>
+          <h2 id="rules-title">已確認規則：各項減傷獨立乘算</h2>
+          <p>
+            減傷百分比不直接相加。白甲與黃金鎧甲可以同時生效。
+            無額外減傷上限、最低伤害或中途取整。
+            明細採固定展示順序，不代表遊戲內部執行順序。
+          </p>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <section class="card input-panel" aria-labelledby="input-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CONFIGURATION</p>
+              <h2 id="input-title">防禦配置</h2>
+            </div>
+
+            <button
+              class="button button-gold"
+              id="reset-button"
+              type="button"
+            >
+              一鍵重設
+            </button>
+          </div>
+
+          <form id="calculator-form" novalidate>
+            <div class="field defense-field">
+              <label for="defense">玩家防禦力</label>
+
+              <div class="input-wrap">
+                <input
+                  id="defense"
+                  name="defense"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  spellcheck="false"
+                  value="0"
+                  aria-describedby="defense-help defense-error"
+                >
+                <span class="input-unit" aria-hidden="true">DEF</span>
+              </div>
+
+              <p class="field-help" id="defense-help">
+                輸入非負數，支援小數；空白視為 0。
+              </p>
+              <p class="field-error" id="defense-error" hidden></p>
+            </div>
+
+            <div class="divider"></div>
+
+            <fieldset class="plain-fieldset">
+              <legend>減傷來源</legend>
+              <p class="section-description">
+                各來源分別乘以剩餘傷害比例，不直接加總百分比。
+              </p>
+
+              <div class="fields-grid" id="reduction-fields"></div>
+            </fieldset>
+
+            <div class="divider"></div>
+
+            <fieldset class="plain-fieldset">
+              <legend>特殊裝備</legend>
+
+              <label class="equipment-control" for="golden-armor">
+                <span class="equipment-copy">
+                  <strong>黃金鎧甲</strong>
+                  <span>固定 30% 減傷・獨立乘算</span>
+                </span>
+
+                <span class="equipment-action">
+                  <span id="golden-armor-state">未裝備</span>
+                  <input
+                    id="golden-armor"
+                    name="goldenArmor"
+                    type="checkbox"
+                    role="switch"
+                    aria-describedby="golden-armor-help"
+                  >
+                </span>
+              </label>
+
+              <p class="field-help" id="golden-armor-help">
+                裝備時將傷害乘以 0.70，可以與白甲同時生效。
+              </p>
+            </fieldset>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label for="other-reduction">其他減傷</label>
+
+              <div class="input-wrap">
+                <input
+                  id="other-reduction"
+                  name="other"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  spellcheck="false"
+                  value="0"
+                  aria-describedby="other-help other-error"
+                >
+                <span class="input-unit" aria-hidden="true">%</span>
+              </div>
+
+              <p class="field-help" id="other-help">
+                可輸入 0～100，例如 2、7、12.5。
+                空白視為 0，不必輸入百分比符號。
+              </p>
+              <p class="field-error" id="other-error" hidden></p>
+            </div>
+          </form>
+
+          <p class="privacy-note">
+            本地計算 · 無需登入 · 不上傳輸入資料
+          </p>
+        </section>
+
+        <section class="card results-panel" aria-labelledby="results-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CALCULATION RESULT</p>
+              <h2 id="results-title">計算結果</h2>
+            </div>
+            <span class="status-badge" id="result-status">初始化中</span>
+          </div>
+
+          <p class="baseline-note">
+            標準測試傷害：
+            <strong id="baseline-value">10,000.00</strong>
+            <span>固定比較基準，並非特定敵人的實際攻擊傷害。</span>
+          </p>
+
+          <div id="result-region" aria-live="polite" aria-atomic="true">
+            <div class="metric-card primary-metric">
+              <span class="metric-label">最終承受傷害</span>
+              <strong class="metric-value" id="final-damage">—</strong>
+              <span class="metric-footnote">已套用防禦與所有選取的減傷</span>
+            </div>
+
+            <div class="secondary-metrics">
+              <div class="metric-card">
+                <span class="metric-label">減少的傷害</span>
+                <strong
+                  class="metric-value value-green"
+                  id="reduced-damage"
+                >—</strong>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">最終總減傷率</span>
+                <strong
+                  class="metric-value value-gold"
+                  id="total-reduction"
+                >—</strong>
+              </div>
+            </div>
+
+            <div class="track-heading" aria-hidden="true">
+              <span>總減傷效果</span>
+              <span id="track-value">—</span>
+            </div>
+
+            <div class="reduction-track" aria-hidden="true">
+              <div id="reduction-bar"></div>
+            </div>
+
+            <p class="result-message" id="result-message"></p>
+          </div>
+
+          <section class="defense-preview" aria-labelledby="preview-title">
+            <h3 id="preview-title">防禦效果參考</h3>
+            <p>以下僅顯示防禦公式效果，不包含其他減傷。</p>
+
+            <dl class="preview-values">
+              <div>
+                <dt>防禦公式後傷害</dt>
+                <dd id="defense-damage">—</dd>
+              </div>
+              <div>
+                <dt>防禦提供的減傷率</dt>
+                <dd id="defense-rate">—</dd>
+              </div>
+            </dl>
+
+            <code class="formula" id="defense-formula">
+              傷害 ÷ (1 + 0.005 × 防禦力)
+            </code>
+          </section>
+
+          <details class="calculation-details">
+            <summary>查看完整計算明細</summary>
+
+            <div class="details-content">
+              <p class="detail-note">
+                各項獨立乘算且中途不取整，固定展示順序不影響最終結果。
+                所有畫面數值顯示至小數點後兩位；後續運算使用未格式化的數值。
+              </p>
+
+              <dl class="detail-list" id="detail-list"></dl>
+            </div>
+          </details>
+
+          <details class="calculation-details">
+            <summary>查看公式與使用說明</summary>
+
+            <div class="details-content help-content">
+              <h3>防禦公式</h3>
+              <p>
+                防禦後傷害 = 標準測試傷害 ÷
+                (1 + 0.005 × 玩家防禦力)
+              </p>
+
+              <h3>各項減傷</h3>
+              <p>
+                每項減傷後傷害 =
+                該項套用前傷害 × (1 − 減傷百分比 ÷ 100)
+              </p>
+
+              <h3>結果公式</h3>
+              <p>減少傷害 = 標準測試傷害 − 最終承受傷害</p>
+              <p>
+                總減傷率 =
+                (1 − 最終承受傷害 ÷ 標準測試傷害) × 100%
+              </p>
+
+              <h3>使用提醒</h3>
+              <ul>
+                <li>這是防禦與減傷比較工具，不是玩家攻擊力計算器。</li>
+                <li>天賦 10% 與寵物 15% 的合併減傷為 23.5%，不是 25%。</li>
+                <li>白甲與黃金鎧甲可以同時生效。</li>
+                <li>其他減傷輸入 100% 時，最終承受傷害為 0。</li>
+                <li>輸入錯誤會顯示提示，修正後立即恢復計算。</li>
+              </ul>
+            </div>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p><a href="../">← 返回水豚工具首頁</a></p>
+      <p>Designed &amp; Developed by <strong>水豚</strong></p>
+      <p>獨立玩家工具 · 防禦公式與獨立乘算規則已確認</p>
+    </footer>
+
+    <noscript>
+      <div class="notice">
+        此計算器需要 JavaScript，請在瀏覽器啟用後重新載入。
+      </div>
+    </noscript>
+  </div>
+</body>
+</html>
