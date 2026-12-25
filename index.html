@@ -80,29 +80,16 @@
     .container {
       width: min(900px, calc(100% - 32px));
       margin-inline: auto;
-      padding: 56px 0 32px;
+      padding: 48px 0 32px;
     }
 
     .site-header {
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       text-align: center;
     }
 
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 66px;
-      height: 66px;
-      margin: 0 auto 16px;
-      border: 1px solid rgba(243, 207, 133, 0.35);
-      border-radius: 20px;
-      background: linear-gradient(145deg, #1c3150, #0a1730);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-      font-size: 2rem;
-    }
-
     .eyebrow {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       color: var(--gold);
       font-size: 0.72rem;
       font-weight: 700;
@@ -118,14 +105,9 @@
       line-height: 1.35;
     }
 
-    .header-description {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
     .author-badge {
       display: inline-block;
+      max-width: 100%;
       margin-top: 18px;
       padding: 7px 16px;
       border: 1px solid var(--border);
@@ -133,26 +115,7 @@
       color: #e9dcc0;
       background: rgba(243, 207, 133, 0.06);
       font-size: 0.8rem;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .section-heading p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.78rem;
+      overflow-wrap: anywhere;
     }
 
     .menu {
@@ -176,12 +139,6 @@
         transform 180ms ease,
         border-color 180ms ease,
         box-shadow 180ms ease;
-    }
-
-    .tool-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
     }
 
     .tool-card:active {
@@ -209,19 +166,23 @@
     }
 
     .category {
+      min-width: 0;
       padding: 4px 10px;
       border: 1px solid rgba(173, 187, 209, 0.2);
       border-radius: 999px;
       color: var(--muted);
       font-size: 0.7rem;
       font-weight: 600;
+      text-align: center;
+      overflow-wrap: anywhere;
     }
 
-    .tool-card h3 {
+    .tool-card h2 {
       margin: 0 0 9px;
       color: var(--gold);
       font-size: 1.22rem;
       line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
     .tool-card p {
@@ -243,13 +204,15 @@
       font-weight: 650;
     }
 
-    .arrow {
-      font-size: 1.15rem;
-      transition: transform 180ms ease;
+    .card-footer > span:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
-    .tool-card:hover .arrow {
-      transform: translateX(4px);
+    .arrow {
+      flex-shrink: 0;
+      font-size: 1.15rem;
+      transition: transform 180ms ease;
     }
 
     .defense-card {
@@ -272,6 +235,7 @@
       color: var(--muted);
       font-size: 0.8rem;
       text-align: center;
+      overflow-wrap: anywhere;
     }
 
     .site-note strong {
@@ -302,6 +266,7 @@
       justify-content: center;
       gap: 8px;
       min-height: 48px;
+      max-width: 100%;
       margin-top: 14px;
       padding: 10px 18px;
       border: 1px solid rgba(255, 152, 165, 0.25);
@@ -310,31 +275,39 @@
       background: rgba(110, 24, 35, 0.6);
       font-weight: 650;
       text-decoration: none;
+      overflow-wrap: anywhere;
       transition:
         background-color 180ms ease,
         transform 180ms ease;
-    }
-
-    .youtube:hover {
-      background: rgba(145, 31, 46, 0.8);
     }
 
     .youtube:active {
       transform: translateY(1px);
     }
 
-    .external-note {
-      margin-top: 8px;
-      font-size: 0.72rem;
+    @media (hover: hover) and (pointer: fine) {
+      .tool-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--gold);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .tool-card:hover .arrow {
+        transform: translateX(4px);
+      }
+
+      .youtube:hover {
+        background: rgba(145, 31, 46, 0.8);
+      }
     }
 
     @media (max-width: 640px) {
       .container {
-        padding-top: 36px;
+        padding-top: 32px;
       }
 
       .site-header {
-        margin-bottom: 28px;
+        margin-bottom: 26px;
       }
 
       .menu {
@@ -357,17 +330,11 @@
     }
 
     @media (max-width: 360px) {
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 4px;
-      }
-
       .tool-card {
         padding: 20px 18px;
       }
 
-      .tool-card h3 {
+      .tool-card h2 {
         font-size: 1.12rem;
       }
 
@@ -399,105 +366,91 @@
 
   <main class="container">
     <header class="site-header">
-      <div class="brand-mark" aria-hidden="true">🦫</div>
       <p class="eyebrow">CAPYBARA · CASTLE TOOLS</p>
       <h1>守城聯機工具站</h1>
-      <p class="header-description">
-        水豚製作・讓配置、升級與數值計算更簡單
-      </p>
       <span class="author-badge">
         Designed &amp; Developed by 水豚
       </span>
     </header>
 
-    <section id="tools" aria-labelledby="tools-title">
-      <div class="section-heading">
-        <h2 id="tools-title">玩家實用工具</h2>
-        <p>選擇工具，開始規劃你的配置</p>
-      </div>
+    <nav id="tools" class="menu" aria-label="守城聯機工具選單">
+      <a class="tool-card" href="./weapon.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">⚔️</span>
+          <span class="category">裝備強化</span>
+        </div>
 
-      <nav class="menu" aria-label="守城聯機工具選單">
-        <a class="tool-card" href="./weapon.html">
-          <div class="card-top">
-            <span class="tool-icon" aria-hidden="true">⚔️</span>
-            <span class="category">裝備強化</span>
-          </div>
+        <h2>專武強化計算器</h2>
+        <p>
+          計算專武升級材料、最佳材料分配與升級路線。
+        </p>
 
-          <h3>專武強化計算器</h3>
-          <p>
-            計算專武升級材料、最佳材料分配與升級路線。
-          </p>
+        <div class="card-footer">
+          <span>開啟專武計算器</span>
+          <span class="arrow" aria-hidden="true">➜</span>
+        </div>
+      </a>
 
-          <div class="card-footer">
-            <span>開啟專武計算器</span>
-            <span class="arrow" aria-hidden="true">➜</span>
-          </div>
-        </a>
+      <a class="tool-card" href="./talent.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">🌟</span>
+          <span class="category">天賦配置</span>
+        </div>
 
-        <a class="tool-card" href="./talent.html">
-          <div class="card-top">
-            <span class="tool-icon" aria-hidden="true">🌟</span>
-            <span class="category">天賦配置</span>
-          </div>
+        <h2>天賦模擬器</h2>
+        <p>
+          自由配置天賦，計算所需能量點數，規劃你的成長方向。
+        </p>
 
-          <h3>天賦模擬器</h3>
-          <p>
-            自由配置天賦，計算所需能量點數，規劃你的成長方向。
-          </p>
+        <div class="card-footer">
+          <span>開啟天賦模擬器</span>
+          <span class="arrow" aria-hidden="true">➜</span>
+        </div>
+      </a>
 
-          <div class="card-footer">
-            <span>開啟天賦模擬器</span>
-            <span class="arrow" aria-hidden="true">➜</span>
-          </div>
-        </a>
+      <a
+        class="tool-card defense-card"
+        href="https://capybara-collab.github.io/castle-defense-calculator/"
+      >
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">🛡️</span>
+          <span class="category">防禦與減傷</span>
+        </div>
 
-       <a
-  class="tool-card defense-card"
-  href="https://capybara-collab.github.io/castle-defense-calculator/"
->
-        >
-          <div class="card-top">
-            <span class="tool-icon" aria-hidden="true">🛡️</span>
-            <span class="category">防禦與減傷</span>
-          </div>
+        <h2>水豚防禦減傷計算器</h2>
+        <p>
+          輸入防禦力、各項減傷與裝備條件，
+          即時查看承受傷害、減少傷害與總減傷率。
+        </p>
 
-          <h3>水豚防禦減傷計算器</h3>
-          <p>
-            輸入防禦力、各項減傷與裝備條件，
-            即時查看承受傷害、減少傷害與總減傷率。
-          </p>
+        <div class="card-footer">
+          <span>開啟防禦減傷計算器</span>
+          <span class="arrow" aria-hidden="true">➜</span>
+        </div>
+      </a>
 
-          <div class="card-footer">
-            <span>開啟防禦減傷計算器</span>
-            <span class="arrow" aria-hidden="true">➜</span>
-          </div>
-        </a>
+      <a class="tool-card" href="./support.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">❤️</span>
+          <span class="category">支持與贊助</span>
+        </div>
 
-        <a class="tool-card" href="./support.html">
-          <div class="card-top">
-            <span class="tool-icon" aria-hidden="true">❤️</span>
-            <span class="category">支持與贊助</span>
-          </div>
+        <h2>水豚補給站</h2>
+        <p>
+          感謝每一位支持網站製作與更新的玩家，
+          讓實用工具持續成長。
+        </p>
 
-          <h3>水豚補給站</h3>
-          <p>
-            感謝每一位支持網站製作與更新的玩家，
-            讓實用工具持續成長。
-          </p>
+        <div class="card-footer">
+          <span>前往水豚補給站</span>
+          <span class="arrow" aria-hidden="true">➜</span>
+        </div>
+      </a>
+    </nav>
 
-          <div class="card-footer">
-            <span>前往水豚補給站</span>
-            <span class="arrow" aria-hidden="true">➜</span>
-          </div>
-        </a>
-      </nav>
+        </nav>
 
-      <aside class="site-note" aria-label="防禦計算器規則提醒">
-        <strong>防禦計算器：</strong>
-        各項減傷採獨立乘算，不直接相加；
-        白甲與黃金鎧甲可同時生效。
-      </aside>
-    </section>
+    <footer class="site-footer">
 
     <footer class="site-footer">
       <p>
@@ -520,8 +473,6 @@
         <span aria-hidden="true">▶</span>
         水豚的 YouTube 頻道
       </a>
-
-      <p class="external-note">YouTube 連結將另開分頁</p>
     </footer>
   </main>
 </body>
